@@ -1,0 +1,20 @@
+services:
+  stalwart:
+    image: stalwartlabs/stalwart:latest
+    container_name: stalwart-mail
+    restart: always
+    # NOTE: Keep ports commented out during the initial "Stealth Deploy" phase!
+    # ports:
+    #   - "25:25"       # SMTP
+    #   - "143:143"     # IMAP (Optional, usually 993 is enough)
+    #   - "465:465"     # SMTP TLS
+    #   - "587:587"     # SMTP Submission
+    #   - "993:993"     # IMAP TLS
+    #   - "4190:4190"   # Sieve
+    volumes:
+      - stalwart-etc-v2:/etc/stalwart
+      - stalwart-data-v2:/var/lib/stalwart
+
+volumes:
+  stalwart-etc-v2:
+  stalwart-data-v2:
